@@ -1,0 +1,18 @@
+# Core RL / environment
+gymnasium[mujoco]>=0.29.0
+mujoco>=3.0.0
+
+# Deep learning
+torch>=2.2.0
+numpy>=1.26.0
+
+# Logging & config
+tensorboard>=2.16.0
+pyyaml>=6.0
+
+# Video rendering
+imageio>=2.34.0
+imageio-ffmpeg>=0.4.9
+
+# Optional: progress bar
+tqdm>=4.66.0

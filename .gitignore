@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+rl_ant/runs/
+rl_ant/checkpoints/
+rl_ant/videos/
+.DS_Store
+.claude/

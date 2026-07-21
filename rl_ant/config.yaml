@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────
+#  PPO + Ant-v4  –  Hyperparameter Config
+# ─────────────────────────────────────────────
+
+env:
+  id: "Ant-v4"
+  num_envs: 8            # parallel envs (vectorised)
+  seed: 42
+
+ppo:
+  # Rollout
+  n_steps: 2048          # steps per env per rollout
+  total_timesteps: 10_000_000
+
+  # Optimisation
+  n_epochs: 10           # PPO update epochs per rollout
+  batch_size: 256        # mini-batch size
+  learning_rate: 3.0e-4
+  lr_anneal: true        # linearly decay lr to 0
+
+  # Clipping
+  clip_coef: 0.2         # PPO clip epsilon
+  clip_vloss: true       # also clip value loss
+  max_grad_norm: 0.5
+
+  # Losses
+  vf_coef: 0.5           # value function loss weight
+  ent_coef: 0.01         # entropy bonus weight
+
+  # GAE
+  gamma: 0.99
+  gae_lambda: 0.95
+
+network:
+  hidden_sizes: [256, 256]
+  activation: "tanh"     # tanh | relu
+  log_std_init: 0.0      # initial log std for Gaussian policy
+  ortho_init: true       # orthogonal weight initialisation
+
+logging:
+  log_interval: 1        # log every N rollouts
+  save_interval: 10      # checkpoint every N rollouts
+  run_name: "ppo_ant"
+  logdir: "runs"
+  ckpt_dir: "checkpoints"
+
+eval:
+  n_episodes: 10
+  record_video: true
+  video_dir: "videos"
+  deterministic: true
